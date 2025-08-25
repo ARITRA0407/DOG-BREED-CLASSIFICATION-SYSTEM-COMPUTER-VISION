@@ -12,7 +12,7 @@ app = Flask(__name__)
 CORS(app)
 
 
-def get_transforms(img_size: int = 224):
+def get_transforms(img_size: int = 128):
     return transforms.Compose([
         transforms.Resize((img_size, img_size)),
         transforms.ToTensor(),
@@ -42,15 +42,15 @@ def load_model():
             classes = json.load(f)
 
     num_classes = len(classes)
-    model = models.resnet18(weights=None)
-    model.fc = nn.Linear(model.fc.in_features, num_classes)
+    model = models.mobilenet_v3_small(weights=None)
+    model.classifier[3] = nn.Linear(in_features=1024, out_features=num_classes)
     state = torch.load(model_path, map_location='cpu')
     model.load_state_dict(state, strict=True)
     model.eval()
     return model, classes
 
 
-TRANSFORM = get_transforms(224)
+TRANSFORM = get_transforms(128)
 MODEL, CLASSES = load_model()
 
 
@@ -62,7 +62,7 @@ def health():
 @app.route('/predict', methods=['POST'])
 def predict():
     if 'file' not in request.files:
-        return jsonify(error='No image file part named "image"'), 400
+        return jsonify(error='No image file part named "file"'), 400
 
     file = request.files['file']
     if file.filename == '':

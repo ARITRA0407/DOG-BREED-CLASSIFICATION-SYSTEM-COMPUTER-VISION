@@ -1,1 +1,27 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <title>Dog Breed Identifier</title> <link rel="stylesheet" href="style.css" /> </head> <body> <div class="container"> <h1>Dog Breed Identifier</h1> <div class="uploader"> <input type="file" id="imageInput" accept="image/*"/> <button id="predictBtn">Predict</button> </div> <div id="result" class="result-box"></div> </div> <script src="script.js"></script> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dog Breed Identifier</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="body-container">
+        <div class="container">
+            <h1 class="main-heading">🐶 Dog Breed Identifier</h1>
+            <div class="uploader">
+                <input type="file" id="imageInput" accept="image/*" class="file-input"/>
+                <label for="imageInput" class="custom-file-upload">
+                    Choose Image
+                </label>
+                <button id="predictBtn" class="predict-btn">Predict</button>
+            </div>
+            <div id="result" class="result-box">
+                <p>Select an image to identify the dog breed.</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
